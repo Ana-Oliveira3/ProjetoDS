@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOO(O)ks 👻</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container" onclick="navigate('home')">
+            <img src="logo.png" alt="BOO(O)ks Logo" class="logo-img">
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar livros assustadoramente bons...">
+            <button>🔍</button>
+        </div>
+        <div class="nav-actions">
+            <span id="userGreeting" onclick="navigate('login')">Entrar / Cadastrar</span>
+            <button class="cart-btn" onclick="navigate('cart')">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="page active">
+            <h2>Destaques</h2>
+            <div class="product-grid" id="productGrid">
+                </div>
+        </section>
+
+        <section id="book-details" class="page">
+    <button onclick="navigate('home')" class="back-btn">← Voltar</button>
+    <div id="bookInfo" class="book-info"></div>
+    
+    <div class="comments-container">
+        <h3>Avaliações de Leitores</h3>
+        <div id="commentsList">
+            <p style="color: #666; padding: 10px;">Ainda não há avaliações para este livro.</p>
+        </div>
+        
+        <div id="addCommentBox" class="comment-form-footer" style="display: none;">
+            <h4>Deixe sua avaliação</h4>
+            <textarea id="commentText" placeholder="O que achou da leitura?"></textarea>
+            <div class="comment-actions">
+                <input type="file" id="commentImage" accept="image/*" class="file-input-custom">
+                <button onclick="addComment()" class="btn-send-comment">Enviar Avaliação</button>
+            </div>
+        </div>
+        <p id="loginToComment" style="color: var(--logo-rust); margin-top: 10px;">Faça login para avaliar.</p>
+    </div>
+</section>
+
+<section id="seller-panel" class="page">
+    <div class="auth-container">
+        <h2>Painel do Vendedor</h2>
+        <p>Cadastre um novo livro na loja:</p>
+        <form id="addBookForm" onsubmit="sellerAddBook(event)">
+            <input type="text" id="newBookTitle" placeholder="Título do Livro" required>
+            <input type="text" id="newBookAuthor" placeholder="Autor" required>
+            <input type="number" id="newBookPrice" placeholder="Preço (Ex: 59.90)" step="0.01" required>
+            <input type="text" id="newBookUrl" placeholder="URL da imagem da capa" required>
+            <textarea id="newBookDescription" placeholder="Descrição/Resumo do Livro" required style="height: 100px; margin-top: 10px; width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ddd;"></textarea>
+            
+            <button type="submit" style="background-color: #2e7d32; margin-top: 15px;">Publicar Livro 👻</button>
+        </form>
+        <button onclick="navigate('home')" class="link">Voltar para a Loja</button>
+    </div>
+</section>
+
+<section id="edit-book-panel" class="page">
+    <div class="auth-container">
+        <h2>Editar Livro 👻</h2>
+        <form id="editBookForm" onsubmit="saveBookEdit(event)">
+            <input type="hidden" id="editBookId">
+            <label>Título</label>
+            <input type="text" id="editBookTitle" required>
+            <label>Autor</label>
+            <input type="text" id="editBookAuthor" required>
+            <label>Preço</label>
+            <input type="number" id="editBookPrice" step="0.01" required>
+            <label>URL da Imagem</label>
+            <input type="text" id="editBookUrl" required>
+            <label>Descrição</label>
+            <textarea id="editBookDescription" required style="height: 100px; width: 100%; padding: 10px; margin-top: 5px;"></textarea>
+            
+            <button type="submit" style="background-color: #1b263b; margin-top: 15px;">Salvar Alterações</button>
+            <button type="button" onclick="deleteBook()" style="background-color: #c0392b; margin-top: 10px;">Excluir Livro</button>
+        </form>
+        <button onclick="navigate('home')" class="link">Cancelar</button>
+    </div>
+</section>
+
+        <section id="cart" class="page">
+            <h2>Seu Carrinho</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary">
+                <h3>Total: R$ <span id="cartTotal">0.00</span></h3>
+                <button onclick="proceedToCheckout()" class="checkout-btn">Finalizar Compra</button>
+            </div>
+        </section>
+
+        <section id="checkout" class="page">
+            <h2>Finalizar Compra</h2>
+            <form id="checkoutForm" onsubmit="processPayment(event)">
+                <div class="form-group">
+                    <label>Nome no Cartão</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Número do Cartão</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" required>
+                </div>
+                <div class="form-group">
+                    <label>Endereço de Entrega</label>
+                    <input type="text" id="checkoutAddress" required>
+                </div>
+                <button type="submit" class="checkout-btn">Confirmar Pagamento</button>
+            </form>
+        </section>
+
+        <section id="login" class="page">
+            <div class="auth-container">
+                <h2>Login</h2>
+                <form id="loginForm" onsubmit="doLogin(event)">
+                    <input type="email" id="loginEmail" placeholder="E-mail" required>
+                    <input type="password" id="loginPass" placeholder="Senha" required>
+                    <button type="submit">Entrar</button>
+                    <p class="link" onclick="alert('Um link de recuperação seria enviado para seu e-mail!')">Esqueci minha senha</p>
+                    <hr>
+                    <p class="link" style="font-weight: bold;" onclick="navigate('register')">Não tem conta? Cadastre-se</p>
+                </form>
+            </div>
+        </section>
+
+        <section id="register" class="page">
+            <div class="auth-container">
+                <h2>Cadastro</h2>
+                <form id="registerForm" onsubmit="doRegister(event)">
+                    <input type="text" id="regName" placeholder="Nome Completo" required>
+                    <input type="text" id="regCpf" placeholder="CPF (000.000.000-00)" maxlength="14" oninput="maskCPF(this)" required>
+                    <input type="date" id="regDate" required title="Data de Nascimento">
+                    <input type="text" id="regPhone" placeholder="Telefone (00) 00000-0000" maxlength="15" oninput="maskPhone(this)" required>
+                    <input type="text" id="regAddress" placeholder="Endereço Completo" required>
+                    <input type="email" id="regEmail" placeholder="E-mail" required>
+                    <input type="password" id="regPass" placeholder="Senha" required>
+                    <select id="regRole">
+                        <option value="buyer">Comprador</option>
+                        <option value="seller">Vendedor</option>
+                    </select>
+                    <button type="submit">Criar Conta</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

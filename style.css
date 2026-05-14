@@ -1,0 +1,361 @@
+/* Nova paleta baseada no logo real */
+:root {
+    --logo-bg-dark: #37474f; /* Cinza-carvão escuro do fundo da imagem */
+    --logo-cream: #eceff1;    /* Creme do fantasma e texto claro */
+    --logo-brown: #8d6e63;   /* Marrom claro dos livros */
+    --logo-rust: #a15c3d;    /* Marrom-avermelhado escuro dos livros */
+    --text-on-dark: #eceff1;
+    --card-bg: #eceff1;
+    --text-on-light: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--logo-bg-dark); /* Fundo do site escuro para destacar o logo */
+    color: var(--text-on-dark);
+}
+
+header {
+    background-color: #263238; /* Um tom ainda mais escuro para o cabeçalho */
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Container do Logo para torná-lo clicável e bem posicionado */
+.logo-container {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+/* Estilização da Imagem do Logo */
+.logo-img {
+    height: 80px; /* Altura controlada para não quebrar o layout */
+    width: auto;  /* Mantém a proporção */
+    object-fit: contain;
+}
+
+.search-bar {
+    display: flex;
+    width: 40%;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    background-color: #ffffff;
+    color: #333;
+}
+
+.search-bar button {
+    padding: 10px 18px;
+    background-color: var(--logo-rust);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    color: var(--text-on-dark);
+}
+
+.nav-actions span {
+    cursor: pointer;
+}
+
+.cart-btn {
+    background-color: var(--logo-brown);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+main {
+    padding: 30px 5%;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Grid de Produtos */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: var(--text-on-light);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.card img {
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.price {
+    color: var(--logo-rust);
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* Formulários */
+.auth-container, #checkoutForm {
+    background: #ffffff;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    color: #333;
+}
+
+.auth-container h2, #checkoutForm h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fafafa;
+    color: #333;
+}
+
+form button, .checkout-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--logo-rust);
+    color: var(--logo-cream);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+form button:hover, .checkout-btn:hover {
+    opacity: 0.9;
+}
+
+.link {
+    color: var(--logo-rust);
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 15px;
+    display: block;
+}
+
+/* Detalhes e Carrinho */
+.back-btn {
+    padding: 8px 15px;
+    background-color: var(--logo-brown);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.book-info {
+    display: flex;
+    gap: 30px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    color: var(--text-on-light);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.book-info div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.book-info button {
+    padding: 12px 25px;
+    background: var(--logo-rust);
+    color: white;
+    border:none;
+    cursor:pointer;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+    align-self: flex-start;
+}
+
+.comments-section {
+    margin-top: 30px;
+}
+
+.comment {
+    background: #f1f1f1;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 5px solid var(--logo-rust);
+    color: #333;
+    border-radius: 4px;
+}
+
+.comment img {
+    border: 2px solid var(--logo-brown);
+    border-radius: 4px;
+}
+
+.add-comment {
+    background-color: var(--card-bg);
+    color: var(--text-on-light);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.add-comment button {
+    margin-top: 10px;
+    background: var(--logo-rust);
+}
+
+/* Estilização da Seção de Avaliações */
+.comments-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    color: var(--text-on-light);
+}
+
+#commentsList {
+    max-height: 400px; /* Tamanho travado */
+    overflow-y: auto;  /* Scroll interno */
+    padding-right: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Estilo de cada balão de comentário */
+.comment-card {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.comment-card strong {
+    color: var(--logo-bg-dark);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.comment-img-preview {
+    display: block;
+    margin-top: 10px;
+    border-radius: 8px;
+    max-width: 120px;
+    border: 1px solid #ddd;
+}
+
+/* Área de digitar comentário abaixo do quadro */
+.comment-form-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment-form-footer textarea {
+    resize: none;
+    height: 80px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.comment-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.file-input-wrapper {
+    font-size: 0.9rem;
+    color: var(--logo-rust);
+    cursor: pointer;
+}
+
+.btn-send-comment {
+    width: auto !important;
+    padding: 8px 25px !important;
+    margin: 0 !important;
+}
+
+/* Personalização do Scrollbar */
+#commentsList::-webkit-scrollbar {
+    width: 6px;
+}
+#commentsList::-webkit-scrollbar-thumb {
+    background: var(--logo-brown);
+    border-radius: 10px;
+}
